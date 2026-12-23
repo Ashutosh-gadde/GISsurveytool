@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenGeoConvert — Maharashtra Land Surveyor Suite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge">OGC</span>
+      <div>
+        <h1>OpenGeoConvert</h1>
+        <small>Maharashtra Land Records & Surveyor Workbench</small>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="control-group">
+        <span>CRS:</span>
+        <select id="crsSelect">
+          <option value="EPSG:32643" selected>UTM 43N (EPSG:32643)</option>
+          <option value="EPSG:32644">UTM 44N (EPSG:32644)</option>
+          <option value="EPSG:4326">WGS 84 (EPSG:4326)</option>
+        </select>
+      </label>
+
+      <label class="control-group">
+        <span>Output:</span>
+        <select id="exportFormat">
+          <option value="geojson">GeoJSON (.geojson)</option>
+          <option value="kml">KML (.kml)</option>
+          <option value="zip">Shapefile (.zip)</option>
+          <option value="csv">QC Report (.csv)</option>
+        </select>
+      </label>
+
+      <button id="langToggle" class="btn btn-secondary" type="button">मराठी / EN</button>
+      <button id="downloadBtn" class="btn btn-primary" type="button" disabled>Download Output</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <section class="card upload-card">
+        <h3>1. Input File</h3>
+        <input type="file" id="fileInput" accept=".geojson,.json,.kml,.kmz,.zip,.csv" hidden />
+        <button id="browseBtn" class="btn btn-outline full-width" type="button">Choose GIS File</button>
+        <p class="file-meta" id="inputFileLabel">No file loaded</p>
+        <p class="file-meta accent" id="outputFilePreview">Output: —</p>
+      </section>
+
+      <section class="card">
+        <h3>2. Surveyor Tools</h3>
+        <div class="tool-list">
+          <button class="tool-btn active" data-tool="area">📐 Area Converter & ROR Check</button>
+          <button class="tool-btn" data-tool="qc">✅ Parcel Topology QC</button>
+          <button class="tool-btn" data-tool="survey">🔍 Gat / Survey / PIN Audit</button>
+          <button class="tool-btn" data-tool="shift">🧭 Boundary Shift / Snap Check</button>
+          <button class="tool-btn" data-tool="traverse">📍 Field Traverse & Closure</button>
+        </div>
+      </section>
+
+      <section class="card" id="quickAreaCalc">
+        <h3>Quick Area Converter</h3>
+        <input type="number" id="sqmInput" placeholder="Enter Sq. Meters" min="0" step="0.01" />
+        <div class="unit-grid">
+          <div><span>H-R:</span> <strong id="valHaAre">0-00.00</strong></div>
+          <div><span>Guntha:</span> <strong id="valGuntha">0.00</strong></div>
+          <div><span>Acre:</span> <strong id="valAcre">0.0000</strong></div>
+          <div><span>Are (R):</span> <strong id="valAre">0.00</strong></div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="map-stage">
+      <div class="map-placeholder" id="mapCanvas">
+        <div class="empty-state">
+          <h2>Drop KML, GeoJSON, or Shapefile (.zip)</h2>
+          <p>Run Maharashtra cadastral QC, verify Gat/Survey numbers, reconcile 7/12 ROR areas, and export cleanly as <code>Output_&lt;filename&gt;</code>.</p>
+        </div>
+      </div>
+      <footer class="status-bar">
+        <span id="statusText">Ready</span>
+        <span id="featureCount">Features: 0</span>
+        <span id="activeCrsLabel">CRS: EPSG:32643</span>
+      </footer>
+    </section>
+
+    <aside class="inspector">
+      <div class="inspector-header">
+        <h3>QC & Attribute Report</h3>
+        <span class="badge badge-neutral" id="issueBadge">0 issues</span>
+      </div>
+      <div class="inspector-body" id="qcList">
+        <p class="muted">Upload a file and run a tool to inspect parcel topology, duplicate Gat/PIN IDs, or area mismatches.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
