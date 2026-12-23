@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenGeoConvert — Maharashtra Land Surveyor Suite</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge">MH-GIS</span>
+      <div>
+        <h1 data-i18n="appTitle">OpenGeoConvert</h1>
+        <small data-i18n="appSubtitle">Maharashtra Land Records & Surveyor Workbench</small>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="control-group">
+        <span data-i18n="crsLabel">CRS:</span>
+        <select id="crsSelect">
+          <option value="EPSG:32643" selected>UTM 43N (EPSG:32643)</option>
+          <option value="EPSG:32644">UTM 44N (EPSG:32644)</option>
+          <option value="EPSG:4326">WGS 84 (EPSG:4326)</option>
+        </select>
+      </label>
+
+      <label class="control-group">
+        <span data-i18n="outputLabel">Output:</span>
+        <select id="exportFormat">
+          <option value="geojson">GeoJSON (.geojson)</option>
+          <option value="kml">KML (.kml)</option>
+          <option value="csv">Attributes / QC (.csv)</option>
+          <option value="json">Raw / Wrapped JSON (.json)</option>
+          <option value="txt">Survey Report (.txt)</option>
+        </select>
+      </label>
+
+      <button id="langToggle" class="btn btn-secondary" type="button">मराठी / EN</button>
+      <button id="downloadBtn" class="btn btn-primary" type="button" disabled data-i18n="downloadBtn">Download Output</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <section class="card">
+        <h3 data-i18n="step1">1. Import Any File</h3>
+        <input type="file" id="fileInput" hidden />
+        <button id="browseBtn" class="btn btn-outline full-width" type="button" data-i18n="chooseFile">Choose Any File (GIS, CSV, DXF, TXT, ZIP...)</button>
+        <p class="file-meta" id="inputFileLabel">No file loaded</p>
+        <p class="file-meta accent" id="outputFilePreview">Output: —</p>
+        <p class="file-meta" id="formatDetectedLabel">Format: —</p>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="step2">2. Surveyor Tools</h3>
+        <div class="tool-list">
+          <button class="tool-btn active" data-tool="qc" type="button">✅ Parcel Topology & Geometry QC</button>
+          <button class="tool-btn" data-tool="area" type="button">📐 Area Converter & ROR (7/12) Check</button>
+          <button class="tool-btn" data-tool="survey" type="button">🔍 Gat / Survey / PIN Audit</button>
+          <button class="tool-btn" data-tool="shift" type="button">🧭 Boundary Shift & Snap Check</button>
+          <button class="tool-btn" data-tool="traverse" type="button">📍 Field Traverse & Closure</button>
+        </div>
+      </section>
+
+      <section class="card" id="toolWorkspaceCard">
+        <h3 id="activeToolTitle">Parcel Topology & Geometry QC</h3>
+        <div id="toolControls" class="tool-controls"></div>
+      </section>
+    </aside>
+
+    <!-- Center Stage: Map + Bottom Attribute Table -->
+    <section class="center-stage">
+      <div class="map-wrap">
+        <div id="mapCanvas" class="map-canvas"></div>
+        <div id="nonSpatialBanner" class="non-spatial-banner hidden"></div>
+      </div>
+
+      <section class="attr-panel">
+        <div class="attr-header">
+          <div>
+            <strong data-i18n="attrTableTitle">Attribute Table</strong>
+            <span id="attrRowCount" class="muted">0 rows</span>
+          </div>
+          <div class="attr-actions">
+            <input type="text" id="attrSearch" placeholder="Filter Gat / Survey / PIN / text..." />
+            <button id="toggleAttrBtn" class="btn btn-secondary btn-sm" type="button">Collapse</button>
+          </div>
+        </div>
+        <div id="attrTableContainer" class="attr-table-wrap">
+          <table id="attrTable">
+            <thead><tr><th>Status</th><th>Details</th></tr></thead>
+            <tbody><tr><td colspan="2" class="muted">Import any file to inspect rows and attributes.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="status-bar">
+        <span id="statusText">Ready</span>
+        <span id="featureCount">Features: 0</span>
+        <span id="activeCrsLabel">CRS: EPSG:32643</span>
+      </footer>
+    </section>
+
+    <!-- Right Inspector: QC & Tool Output -->
+    <aside class="inspector">
+      <div class="inspector-header">
+        <h3 data-i18n="inspectorTitle">QC & Tool Report</h3>
+        <span class="badge badge-neutral" id="issueBadge">0 issues</span>
+      </div>
+      <div class="inspector-body" id="qcList">
+        <p class="muted">Import a file or run any tool on the left to see live results.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
